@@ -548,6 +548,54 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Editorial backlink: a plain followed <a> in server-rendered body copy,
+          with descriptive anchor text. rel omits noreferrer so the visit shows
+          up as a referral in the event's analytics. */}
+      <section
+        id="ai-days"
+        className="relative left-1/2 right-1/2 w-screen ml-[-50vw] mr-[-50vw] py-24 bg-neutral-100 border-y border-neutral-200"
+        aria-labelledby="ai-days-heading"
+      >
+        <div className="max-w-(--breakpoint-2xl) mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 lg:items-center">
+          <div className="lg:col-span-4">
+            <p className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-6">
+              Where we come from
+            </p>
+            <h2
+              id="ai-days-heading"
+              className="text-4xl lg:text-5xl font-light text-gray-900 leading-[1.1]"
+            >
+              Swiss AI Center
+            </h2>
+          </div>
+          <div className="lg:col-span-8">
+            <p className="text-xl text-gray-600 leading-relaxed mb-6">
+              Dafthunk began as an experiment at the Swiss AI Center of HES-SO,
+              which also runs{" "}
+              <a
+                href="https://ai-days.swiss-ai-center.ch/en"
+                target="_blank"
+                rel="noopener"
+                className="text-gray-900 underline hover:text-gray-600"
+              >
+                AI Days 2027, the applied artificial intelligence conference in
+                Switzerland
+              </a>
+              . Join us in Geneva, Yverdon-les-Bains and Fribourg from 17 to 19
+              February.
+            </p>
+            <a
+              href="https://ai-days.swiss-ai-center.ch/en"
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 bg-white hover:bg-gray-50 border border-gray-300 hover:border-gray-400 rounded-lg px-4 py-2 transition-colors"
+            >
+              Visit AI Days 2027 &rarr;
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section id="faq" className="px-6 py-32" aria-labelledby="faq-heading">
         <div className="mb-32">
           <p className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-6">
