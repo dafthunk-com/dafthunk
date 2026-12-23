@@ -74,11 +74,9 @@ export const READ_ONLY_TYPES: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * Nodes that reach a real person without belonging to an OAuth provider.
+ * Nodes that act on an account without belonging to an OAuth provider.
  *
- * These are bot- and mailbox-backed rather than integration-backed, so the
- * provider rule below cannot see them, but a message from one lands in
- * somebody's inbox or channel just the same.
+ * The provider rule below cannot see bots, mailboxes or project keys.
  *
  * `fetch` is deliberately absent. It leaves the platform, but it acts as
  * nobody: it carries no identity and most generated workflows begin by
@@ -86,6 +84,9 @@ export const READ_ONLY_TYPES: ReadonlySet<string> = new Set([
  * rehearsal — which would cost more fidelity than it buys safety.
  */
 export const OUTWARD_PLATFORM_TYPES: ReadonlySet<string> = new Set([
+  // Keep project credit and private results out of rehearsals.
+  "submit-job-primitive",
+  "get-run-primitive",
   "send-email",
   "notify-me",
   "bot-send-message-slack",
