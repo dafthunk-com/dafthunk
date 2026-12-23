@@ -392,6 +392,8 @@ import { NumberOutputNode } from "@dafthunk/runtime/nodes/output/number-output-n
 import { SecretOutputNode } from "@dafthunk/runtime/nodes/output/secret-output-node";
 import { TextOutputNode } from "@dafthunk/runtime/nodes/output/text-output-node";
 import { VideoOutputNode } from "@dafthunk/runtime/nodes/output/video-output-node";
+import { GetRunPrimitiveNode } from "@dafthunk/runtime/nodes/primitive/get-run-primitive-node";
+import { SubmitJobPrimitiveNode } from "@dafthunk/runtime/nodes/primitive/submit-job-primitive-node";
 import { ReceiveQueueMessageNode } from "@dafthunk/runtime/nodes/queue/receive-queue-message-node";
 import { SendQueueBatchNode } from "@dafthunk/runtime/nodes/queue/send-queue-batch-node";
 import { SendQueueMessageNode } from "@dafthunk/runtime/nodes/queue/send-queue-message-node";
@@ -756,6 +758,10 @@ export class CloudflareNodeRegistry extends BaseNodeRegistry<Bindings> {
     this.registerImplementation(TextToBlobNode);
     this.registerImplementation(FetchNode);
     this.registerImplementation(HttpResponseNode);
+
+    // Primitive jobs use a project key selected from organization secrets.
+    this.registerImplementation(SubmitJobPrimitiveNode);
+    this.registerImplementation(GetRunPrimitiveNode);
 
     // Search nodes
     this.registerImplementation(SearchWikipediaNode);
